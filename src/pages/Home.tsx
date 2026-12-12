@@ -322,7 +322,7 @@ export default function Home() {
     </section>
 
     {/* ═══ SCENE 5 — FOUNDER (real portrait, mask reveal) ═══ */}
-    <section className="founder-scene mx-auto max-w-[1600px] overflow-hidden px-5 py-24 md:px-10 md:py-32">
+    <section id="founder" className="founder-scene mx-auto max-w-[1600px] overflow-hidden px-5 py-24 md:px-10 md:py-32">
       <SceneTag n="VI" label="About the Founder" />
       <div className="mt-12 grid items-center gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
