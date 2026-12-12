@@ -326,10 +326,31 @@ export default function Home() {
       <SceneTag n="VI" label="About the Founder" />
       <div className="mt-12 grid items-center gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <div className="founder-frame relative overflow-hidden bg-coal will-change-[clip-path]">
-            <img src={FOUNDER.portrait} alt={`${FOUNDER.name} — ${FOUNDER.role}`} className="founder-portrait aspect-[4/5] w-full object-cover object-top will-change-transform" loading="lazy" />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent" />
-            <p className="absolute bottom-4 left-5 text-[.62rem] uppercase tracking-[.3em] text-paper/85">{FOUNDER.name}</p>
+          <div className="relative mx-auto w-full max-w-[540px]">
+            {/* offset editorial frame layers */}
+            <div className="pointer-events-none absolute -left-4 -top-4 h-full w-full border border-ember/40" aria-hidden="true" />
+            <div className="pointer-events-none absolute -bottom-5 -right-3 select-none font-serif text-[7rem] italic leading-none text-paper/[.06]" aria-hidden="true">M</div>
+            <p className="pointer-events-none absolute -left-9 top-1/2 hidden -translate-y-1/2 -rotate-90 text-[.6rem] uppercase tracking-[.4em] text-smoke xl:block" aria-hidden="true">Founder — ITURI TECH</p>
+            <div className="founder-frame relative overflow-hidden bg-coal shadow-[0_35px_80px_-20px_rgba(0,0,0,.85)] will-change-[clip-path]">
+              <img src={FOUNDER.portrait} alt={`${FOUNDER.name} — ${FOUNDER.role}`} className="founder-portrait aspect-[5/4] w-full object-cover object-[center_20%] will-change-transform" loading="lazy" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/5 to-transparent" />
+              <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between p-4">
+                <span className="bg-ember px-3 py-1 text-[.6rem] font-semibold uppercase tracking-[.25em] text-ink">Founder</span>
+                <span className="font-serif text-lg italic text-paper/85">est. vision</span>
+              </div>
+              <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-2 p-5">
+                <div>
+                  <p className="font-serif text-xl italic leading-tight text-paper">{FOUNDER.name}</p>
+                  <p className="mt-1 text-[.6rem] uppercase tracking-[.3em] text-paper/70">{FOUNDER.role}</p>
+                </div>
+                <span className="mb-1 hidden h-px flex-1 bg-paper/25 sm:block" aria-hidden="true" />
+                <p className="font-serif text-sm italic text-ember">Technology Beyond Boundaries</p>
+              </div>
+            </div>
+            <div className="mt-5 flex items-center gap-3 pl-1">
+              <span className="h-px w-10 bg-ember" aria-hidden="true" />
+              <p className="text-[.62rem] uppercase tracking-[.28em] text-smoke">The person behind the ecosystem</p>
+            </div>
           </div>
         </div>
         <div className="lg:col-span-7">
