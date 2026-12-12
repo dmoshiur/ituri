@@ -65,7 +65,7 @@ export function Footer() {
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-paper/65">A technology and digital infrastructure company — software, cloud, hosting, email and intelligent systems, built as one ecosystem.</p>
             <p className="mt-5 font-serif text-xl italic text-paper/90">“{SITE.tagline}”</p>
             <div className="mt-6 flex flex-wrap gap-2">{SITE.socials.map(s => <a key={s.label} href={s.url} target="_blank" rel="noreferrer" className="rounded-full border border-line px-4 py-2 text-[.65rem] uppercase tracking-[.2em] transition hover:border-ember hover:text-ember">{s.label}</a>)}</div></div>
-          {col('Company', [['About', '/about'], ['Our Vision', '/about#vision'], ['Innovation', '/innovation'], ['Projects', '/projects'], ['Contact', '/contact']])}
+          {col('Company', [['About', '/about'], ['Meet the Founder', '/#founder'], ['Our Vision', '/about#vision'], ['Innovation', '/innovation'], ['Projects', '/projects'], ['Contact', '/contact']])}
           {col('Products', PRODUCTS.map(p => [p.name, `/products/${p.slug}`] as [string, string]))}
           {col('Solutions', [['Software Development', '/services/software-development'], ['Cloud Infrastructure', '/services/cloud-storage'], ['Hosting & Servers', '/services/hosting'], ['Email Solutions', '/services/email-infrastructure'], ['AI & Automation', '/services/ai-solutions']])}
           {col('Resources', [['Documentation', '/blog'], ['Blog', '/blog'], ['Support', '/contact'], ['Status Page', '/contact'], ['Privacy Policy', '/privacy'], ['Terms of Service', '/terms']])}
