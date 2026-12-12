@@ -137,7 +137,7 @@ export default function Home() {
         clipPath: 'inset(0% 0% 0% 0%)', ease: 'none',
         scrollTrigger: { trigger: '.founder-scene', start: 'top 85%', end: 'top 25%', scrub: true },
       })
-      gsap.fromTo('.founder-portrait', { scale: 1.28, yPercent: -6 }, { scale: 1, yPercent: 4, ease: 'none', scrollTrigger: { trigger: '.founder-scene', start: 'top bottom', end: 'bottom top', scrub: true } })
+      gsap.fromTo('.founder-portrait', { scale: 1.05, yPercent: -1.5 }, { scale: 1.05, yPercent: 1.5, ease: 'none', scrollTrigger: { trigger: '.founder-scene', start: 'top bottom', end: 'bottom top', scrub: true } })
       gsap.from('.founder-name .char', { yPercent: 110, stagger: 0.018, duration: .8, ease: 'power4.out', scrollTrigger: { trigger: '.founder-name', start: 'top 85%' } })
       gsap.from('.founder-fade', { y: 30, opacity: 0, stagger: 0.12, duration: .85, ease: 'power3.out', scrollTrigger: { trigger: '.founder-scene', start: 'top 55%' } })
 
@@ -332,7 +332,7 @@ export default function Home() {
             <div className="pointer-events-none absolute -bottom-5 -right-3 select-none font-serif text-[7rem] italic leading-none text-paper/[.06]" aria-hidden="true">M</div>
             <p className="pointer-events-none absolute -left-9 top-1/2 hidden -translate-y-1/2 -rotate-90 text-[.6rem] uppercase tracking-[.4em] text-smoke xl:block" aria-hidden="true">Founder — ITURI TECH</p>
             <div className="founder-frame relative overflow-hidden bg-coal shadow-[0_35px_80px_-20px_rgba(0,0,0,.85)] will-change-[clip-path]">
-              <img src={FOUNDER.portrait} alt={`${FOUNDER.name} — ${FOUNDER.role}`} className="founder-portrait aspect-[5/4] w-full object-cover object-[center_20%] will-change-transform" loading="lazy" />
+              <img src={FOUNDER.portrait} alt={`${FOUNDER.name} — ${FOUNDER.role}`} className="founder-portrait aspect-square w-full object-cover object-center will-change-transform" loading="lazy" />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/5 to-transparent" />
               <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between p-4">
                 <span className="bg-ember px-3 py-1 text-[.6rem] font-semibold uppercase tracking-[.25em] text-ink">Founder</span>

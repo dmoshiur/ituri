@@ -22,7 +22,7 @@ export function About() {
       </div>
       <div className="mt-20 grid items-center gap-12 border-t border-line pt-14 lg:grid-cols-12">
         <div className="lg:col-span-5"><Reveal>
-          <div className="relative mx-auto w-full max-w-[500px]">
+          <div className="relative mx-auto w-full max-w-[430px]">
             <div className="pointer-events-none absolute -left-3 -top-3 h-full w-full border border-ember/40" aria-hidden="true" />
             <div className="relative overflow-hidden shadow-[0_30px_70px_-20px_rgba(0,0,0,.85)]">
               <img src={FOUNDER.portrait} alt={`${FOUNDER.name} — ${FOUNDER.role}`} loading="lazy" className="aspect-[5/4] w-full object-cover object-[center_20%] transition duration-700 hover:scale-[1.04]" />
