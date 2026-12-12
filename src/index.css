@@ -27,6 +27,16 @@ img{max-width:100%}
 .row-arrow{transition:transform .4s}
 input,textarea,select{outline:none}
 input:focus,textarea:focus,select:focus{border-color:#ff5a26!important}
+/* ── Cinematic motion system ─────────────────────────────── */
+.char-mask{display:inline-block;overflow:hidden;vertical-align:bottom}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+@media (min-width:1024px){
+  .prod-slide:not(:first-child){clip-path:inset(0 0 100% 0)}
+  .eco-panel img{will-change:transform}
+}
+#scroll-progress{transform:scaleX(0);transform-origin:left}
 @media (prefers-reduced-motion: reduce){
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
  .reveal,.reveal-img{opacity:1;transform:none;clip-path:none}

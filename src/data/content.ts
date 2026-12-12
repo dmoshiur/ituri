@@ -132,7 +132,7 @@ export const FOUNDER = {
   role: 'Founder of ITURI TECH',
   bio: 'An aspiring technology entrepreneur and software developer passionate about building useful digital products, exploring emerging technologies, and creating solutions across software, AI, and digital infrastructure.',
   interests: ['Software Development', 'Artificial Intelligence', 'Digital Infrastructure', 'Cloud & Email Systems', 'Product Design'],
-  // Portrait: the founder's own photograph will be placed at this path.
+  // Portrait: the founder's own uploaded photograph (unaltered).
   portrait: '/images/founder.jpg',
   quote: 'Technology should be useful first — and beautiful in how honestly it works.',
 }
