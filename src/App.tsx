@@ -3,7 +3,7 @@ import { Routes, Route, useLocation } from 'react-router-dom'
 import { Header, Footer, Loader } from './components/ui'
 import { initSmoothScroll, scrollToTop, gsap, ScrollTrigger, prefersReduced } from './lib/motion'
 import Home from './pages/Home'
-import { About, Products, ProductDetail, Services, ServiceDetail, Solutions, Innovation, Projects, Contact, Blog, Legal, NotFound } from './pages/Pages'
+import { About, Products, ProductDetail, Services, ServiceDetail, Solutions, Innovation, Projects, Contact, Blog, Legal, NotFound, Admin } from './pages/Pages'
 
 function ScrollTop() { const { pathname, hash } = useLocation(); useEffect(() => { if (hash) { setTimeout(() => document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' }), 80) } else scrollToTop(); const t = setTimeout(() => ScrollTrigger.refresh(), 120); return () => clearTimeout(t) }, [pathname, hash]); return null }
 

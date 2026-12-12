@@ -1,8 +1,9 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowRight, ArrowUpRight, Check, CheckCircle2 } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Check, CheckCircle2, Lock, MailOpen, Trash2, RefreshCw, MessageCircle } from 'lucide-react'
 import { Reveal, Chapter, PageHero, CTASection, useReveal } from '../components/ui'
 import { PRODUCTS, SERVICES, ECOSYSTEM, FOUNDER, POSTS, SITE } from '../data/content'
+import { fetchMessages, mutateMessage, submitMessage, type MessageItem } from '../lib/messages'
 
 export function About() {
   useReveal()
@@ -180,15 +181,16 @@ export function Projects() {
 
 export function Contact() {
   useReveal()
-  const [sent, setSent] = useState(false); const [err, setErr] = useState('')
-  const submit = (e: FormEvent<HTMLFormElement>) => {
+  const [sent, setSent] = useState(false); const [err, setErr] = useState(''); const [sending, setSending] = useState(false)
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const fd = new FormData(e.currentTarget)
     const name = String(fd.get('name') || '').trim(), email = String(fd.get('email') || '').trim(), msg = String(fd.get('message') || '').trim()
     if (!name || !msg) return setErr('Please add your name and a message.')
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setErr('Please enter a valid email address.')
-    setErr(''); setSent(true)
-    window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent('Website enquiry — ' + String(fd.get('subject') || 'General'))}&body=${encodeURIComponent(`From: ${name} <${email}>\n\n${msg}`)}`
+    setErr(''); setSending(true)
+    await submitMessage({ name, email, subject: String(fd.get('subject') || 'General'), message: msg })
+    setSending(false); setSent(true)
   }
   const field = 'w-full border border-line bg-coal px-4 py-3.5 text-sm text-paper placeholder:text-smoke transition'
   return (<main>
@@ -199,7 +201,7 @@ export function Contact() {
           <Reveal><p className="eyebrow">Business enquiries</p><a href={`mailto:${SITE.email}`} className="link-line mt-4 block font-serif text-2xl italic md:text-3xl">{SITE.email}</a></Reveal>
           <Reveal delay={80}><p className="eyebrow mt-12">Based in</p><p className="mt-4 text-paper/75">{SITE.location}</p></Reveal>
           <Reveal delay={140}><p className="eyebrow mt-12">Follow</p><div className="mt-4 flex flex-wrap gap-2">{SITE.socials.map(s => <a key={s.label} href={s.url} target="_blank" rel="noreferrer" className="rounded-full border border-line px-4 py-2 text-[.65rem] uppercase tracking-[.2em] transition hover:border-ember hover:text-ember">{s.label}</a>)}</div></Reveal>
-          <Reveal delay={200}><p className="mt-12 max-w-sm text-sm leading-relaxed text-paper/55">Prefer email directly? Write to us any time — the form simply opens your mail client with your message prepared.</p></Reveal>
+          <Reveal delay={200}><p className="mt-12 max-w-sm text-sm leading-relaxed text-paper/55">Messages from the form go straight to our inbox panel — no account or login needed. Prefer email directly? Write to us any time.</p></Reveal>
         </div>
         <div className="lg:col-span-7">
           {sent ? <Reveal><div className="border border-ember/50 bg-coal p-10 text-center"><CheckCircle2 className="mx-auto text-ember" size={40} /><h2 className="mt-5 font-serif text-3xl font-light">Thank you — your mail client should open.</h2><p className="mt-3 text-paper/65">Your message is prepared and addressed to {SITE.email}. Press send there, and we’ll take it from that point.</p><button onClick={() => setSent(false)} className="mt-7 rounded-full border border-paper/40 px-6 py-3 text-[.7rem] uppercase tracking-[.2em] transition hover:border-ember hover:text-ember">Send another</button></div></Reveal>
@@ -210,7 +212,7 @@ export function Contact() {
               <select id="c-subject" name="subject" className={field} defaultValue="New project"><option>New project</option><option>Service request</option><option>Product enquiry</option><option>Support</option><option>Other</option></select></Reveal>
             <Reveal delay={140} className="sm:col-span-2"><label className="eyebrow mb-2 block" htmlFor="c-msg">Message *</label><textarea id="c-msg" name="message" required rows={7} placeholder="What are you building? Timeline, goals, anything that matters…" className={field} /></Reveal>
             {err && <p role="alert" className="text-sm text-ember sm:col-span-2">{err}</p>}
-            <Reveal delay={180} className="sm:col-span-2"><button type="submit" className="group inline-flex items-center gap-2 rounded-full bg-paper px-8 py-4 text-[.72rem] font-semibold uppercase tracking-[.2em] text-ink transition hover:bg-ember">Send Message <ArrowRight size={15} className="transition group-hover:translate-x-1" /></button></Reveal>
+            <Reveal delay={180} className="sm:col-span-2"><button type="submit" disabled={sending} className="group inline-flex items-center gap-2 rounded-full bg-paper px-8 py-4 text-[.72rem] font-semibold uppercase tracking-[.2em] text-ink transition hover:bg-ember disabled:opacity-60">{sending ? 'Sending…' : 'Send Message'} <ArrowRight size={15} className="transition group-hover:translate-x-1" /></button></Reveal>
           </form>}
         </div>
       </div>
@@ -258,6 +260,74 @@ export function Legal({ kind }: { kind: 'privacy' | 'terms' }) {
       <p className="text-sm text-smoke">Last updated: 2026 · <Link to="/privacy" className="underline underline-offset-4">Privacy</Link> · <Link to="/terms" className="underline underline-offset-4">Terms</Link> · Cookie preferences are covered in the Privacy Policy.</p>
     </section>
   </main>)
+}
+
+/** Hidden owner inbox — reachable only via /a/admin + the admin code. No public login anywhere. */
+export function Admin() {
+  const [code, setCode] = useState(() => sessionStorage.getItem('ituri_admin_code') || '')
+  const [input, setInput] = useState('')
+  const [messages, setMessages] = useState<MessageItem[]>([])
+  const [mode, setMode] = useState<'server' | 'local'>('server')
+  const [err, setErr] = useState(''); const [loading, setLoading] = useState(false); const [filter, setFilter] = useState('')
+  const load = async (c: string) => {
+    setLoading(true)
+    const r = await fetchMessages(c)
+    setLoading(false)
+    if (!r.ok) { setErr(r.error || 'Wrong code.'); sessionStorage.removeItem('ituri_admin_code'); return }
+    setErr(''); setCode(c); sessionStorage.setItem('ituri_admin_code', c); setMessages(r.messages); setMode(r.mode)
+  }
+  useEffect(() => { if (code) load(code) /* eslint-disable-next-line */ }, [])
+  const act = async (id: string, action: 'read' | 'delete', read?: boolean) => {
+    await mutateMessage(code, id, action, read); load(code)
+  }
+  const shown = messages.filter(m => (m.name + m.email + m.subject + m.message).toLowerCase().includes(filter.toLowerCase()))
+  const unread = messages.filter(m => !m.read).length
+  if (!code) return (
+    <main className="mx-auto flex min-h-[80vh] w-full max-w-md flex-col justify-center px-5 pt-28">
+      <Lock className="text-ember" size={30} />
+      <h1 className="mt-5 font-serif text-4xl font-light">Owner <em className="text-ember">Inbox.</em></h1>
+      <p className="mt-3 text-sm text-paper/60">This area is not linked anywhere. Enter your admin code to read website messages.</p>
+      <form className="mt-8" onSubmit={e => { e.preventDefault(); load(input.trim()) }}>
+        <label className="eyebrow mb-2 block" htmlFor="admin-code">Admin code</label>
+        <input id="admin-code" type="password" autoComplete="off" value={input} onChange={e => setInput(e.target.value)} className="w-full border border-line bg-coal px-4 py-3.5 text-sm" placeholder="••••••••••" />
+        {err && <p role="alert" className="mt-3 text-sm text-ember">{err}</p>}
+        <button disabled={loading} className="mt-5 w-full rounded-full bg-paper px-6 py-3.5 text-[.72rem] font-semibold uppercase tracking-[.2em] text-ink transition hover:bg-ember disabled:opacity-60">{loading ? 'Checking…' : 'Open Inbox'}</button>
+      </form>
+    </main>
+  )
+  return (
+    <main className="mx-auto w-full max-w-[1200px] px-5 pb-24 pt-32 md:px-10">
+      <div className="flex flex-wrap items-end justify-between gap-5">
+        <div><p className="eyebrow">Hidden · Owner only</p><h1 className="mt-3 font-serif text-4xl font-light md:text-5xl">Message <em className="text-ember">Inbox.</em></h1>
+          <p className="mt-2 text-sm text-paper/60">{messages.length} message{messages.length === 1 ? '' : 's'} · {unread} unread · {mode === 'server' ? 'Live inbox' : 'This-browser inbox (connect Supabase for all devices)'}</p></div>
+        <div className="flex gap-3">
+          <button onClick={() => load(code)} className="inline-flex items-center gap-2 rounded-full border border-paper/30 px-5 py-2.5 text-[.68rem] uppercase tracking-[.18em] transition hover:border-ember hover:text-ember"><RefreshCw size={13} /> Refresh</button>
+          <button onClick={() => { sessionStorage.removeItem('ituri_admin_code'); setCode(''); setMessages([]) }} className="rounded-full border border-paper/30 px-5 py-2.5 text-[.68rem] uppercase tracking-[.18em] transition hover:border-ember hover:text-ember">Lock</button>
+        </div>
+      </div>
+      <input value={filter} onChange={e => setFilter(e.target.value)} placeholder="Search name, email, subject, message…" className="mt-8 w-full border border-line bg-coal px-4 py-3.5 text-sm" aria-label="Search messages" />
+      <div className="mt-8 space-y-4">
+        {shown.length === 0 && <div className="border border-line bg-coal p-10 text-center text-paper/55">No messages yet. New contact-form submissions will appear here.</div>}
+        {shown.map(m => (
+          <article key={m.id} className={`border p-6 ${m.read ? 'border-line bg-coal/60' : 'border-ember/50 bg-coal'}`}>
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div><div className="flex flex-wrap items-center gap-3"><h2 className="font-serif text-2xl font-light">{m.name}</h2>{!m.read && <span className="bg-ember px-2.5 py-0.5 text-[.58rem] font-semibold uppercase tracking-[.2em] text-ink">New</span>}<span className="rounded-full border border-line px-3 py-1 text-[.6rem] uppercase tracking-[.16em] text-paper/60">{m.subject}</span></div>
+                <p className="mt-1.5 text-sm text-paper/60">{m.email} · {new Date(m.created_at).toLocaleString()}</p></div>
+              <div className="flex gap-2">
+                <button onClick={() => act(m.id, 'read', !m.read)} title={m.read ? 'Mark unread' : 'Mark read'} className="flex h-10 w-10 items-center justify-center rounded-full border border-line transition hover:border-ember hover:text-ember"><MailOpen size={16} /></button>
+                <button onClick={() => { if (confirm('Delete this message?')) act(m.id, 'delete') }} title="Delete" className="flex h-10 w-10 items-center justify-center rounded-full border border-line transition hover:border-red-400 hover:text-red-400"><Trash2 size={16} /></button>
+              </div>
+            </div>
+            <p className="mt-4 whitespace-pre-wrap leading-relaxed text-paper/80">{m.message}</p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <a href={`mailto:${m.email}?subject=${encodeURIComponent('Re: ' + m.subject)}`} className="rounded-full bg-paper px-5 py-2.5 text-[.65rem] font-semibold uppercase tracking-[.18em] text-ink transition hover:bg-ember">Reply by Email</a>
+              <a href={SITE.whatsapp} target="_blank" rel="noreferrer" className="rounded-full border border-paper/30 px-5 py-2.5 text-[.65rem] uppercase tracking-[.18em] transition hover:border-ember hover:text-ember">WhatsApp</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </main>
+  )
 }
 
 export function NotFound() {
