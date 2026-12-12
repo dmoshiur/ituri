@@ -8,12 +8,16 @@ export const SITE = {
   url: 'https://ituritech.top',
   // Configurable contact details — replace with the real business inbox.
   email: 'hello@ituritech.top',
+  phoneDisplay: '01709-202140',
+  phoneIntl: '+8801709202140',
+  whatsapp: 'https://wa.me/8801709202140',
   location: 'Bangladesh — working worldwide',
   socials: [
-    { label: 'GitHub', url: 'https://github.com' },
-    { label: 'LinkedIn', url: 'https://www.linkedin.com' },
-    { label: 'X / Twitter', url: 'https://x.com' },
-    { label: 'Facebook', url: 'https://www.facebook.com' },
+    { label: 'WhatsApp', url: 'https://wa.me/8801709202140' },
+    { label: 'GitHub', url: 'https://github.com/dmoshiur' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/dmoshiur' },
+    { label: 'X / Twitter', url: 'https://x.com/d_moshiur' },
+    { label: 'Facebook', url: 'https://www.facebook.com/md.moshiur.rahman.mohi/' },
   ],
 }
 
