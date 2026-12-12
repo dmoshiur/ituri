@@ -13,7 +13,7 @@ npm run build   # production build -> dist/
 ```
 
 ## Notes
-- **Founder portrait:** no photograph was uploaded, so the founder section shows a clearly-labelled portrait frame — drop the founder's photo at `public/images/founder.jpg` to use it (do not substitute a stock/generated person).
+- **Founder portrait:** uses the founder's own uploaded photograph at `public/images/founder.jpg`, unaltered (no AI/stock substitute). A background-removed cutout could not be produced in this environment, so the original photo is presented in a cinematic mask-reveal frame.
 - All routes: `/ /about /products/* /services/* /solutions /innovation /projects /contact /blog /privacy /terms`
 - `vercel.json` provides SPA rewrites for Vercel deployment.
 - Status badges are honest: products in development are never shown as launched; no fabricated stats, testimonials or client logos.

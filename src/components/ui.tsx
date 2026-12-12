@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { gsap } from '../lib/motion'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { ArrowUpRight, Menu, X, ArrowRight } from 'lucide-react'
 import { SITE, PRODUCTS, SERVICES } from '../data/content'
@@ -30,6 +31,7 @@ export function Header() {
   useEffect(() => { const f = () => setScrolled(window.scrollY > 40); f(); window.addEventListener('scroll', f, { passive: true }); return () => window.removeEventListener('scroll', f) }, [])
   useEffect(() => { document.body.style.overflow = open ? 'hidden' : ''; return () => { document.body.style.overflow = '' } }, [open ])
   return (<>
+    <div id="scroll-progress" className="fixed inset-x-0 top-0 z-[80] h-[2px] bg-ember" aria-hidden="true" />
     <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled ? 'bg-ink/90 backdrop-blur-md border-b border-line' : ''}`}>
       <div className="mx-auto flex max-w-[1600px] items-center justify-between px-5 py-4 md:px-10">
         <Link to="/" className="flex items-center gap-3" aria-label="ITURI TECH home"><Mark /><span className="text-sm font-bold tracking-[.25em]">ITURI<span className="text-ember">TECH</span></span></Link>

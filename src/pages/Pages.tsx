@@ -21,7 +21,7 @@ export function About() {
         </div>
       </div>
       <div className="mt-20 grid items-center gap-12 border-t border-line pt-14 lg:grid-cols-12">
-        <div className="lg:col-span-4"><Reveal><div className="flex aspect-[4/5] flex-col items-center justify-center border border-line bg-coal px-8 text-center"><p className="font-serif text-5xl italic text-ember">M</p><p className="mt-4 font-serif text-lg italic text-paper/70">Founder portrait to be placed here</p></div></Reveal></div>
+        <div className="lg:col-span-4"><Reveal><div className="overflow-hidden"><img src={FOUNDER.portrait} alt={`${FOUNDER.name} — ${FOUNDER.role}`} loading="lazy" className="aspect-[4/5] w-full object-cover object-top transition duration-700 hover:scale-[1.03]" /></div></Reveal></div>
         <div className="lg:col-span-8">
           <Chapter n="—" label="The Founder" />
           <Reveal delay={80}><h3 className="mt-6 font-serif text-3xl font-light md:text-4xl">{FOUNDER.name} — <span className="text-paper/60">{FOUNDER.role}</span></h3></Reveal>
